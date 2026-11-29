@@ -28,7 +28,12 @@ public class Server {
 
     public ClientConnection acceptClient() throws IOException {
         Socket socket = serverSocket.accept();
-        return ClientConnection.open(socket);
+        try {
+            return ClientConnection.open(socket);
+        } catch (IOException | RuntimeException e) {
+            socket.close();
+            throw e;
+        }
     }
 
     static SSLServerSocket createServerSocket(int port) throws IOException, GeneralSecurityException {

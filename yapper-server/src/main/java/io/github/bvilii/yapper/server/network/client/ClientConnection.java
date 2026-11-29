@@ -1,16 +1,22 @@
 package io.github.bvilii.yapper.server.network.client;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.io.*;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
-import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
 
 public class ClientConnection {
+    private static final Logger log = LoggerFactory.getLogger(ClientConnection.class);
+
     private final Socket socket;
     private final BufferedWriter bw;
     private final BufferedReader br;
     private SocketWriter writer;
-    private SocketReader reader;
+    private Future<?> writerTask;
 
     public ClientConnection(Socket socket, BufferedWriter bw, BufferedReader br){
         this.socket = socket;
@@ -25,9 +31,9 @@ public class ClientConnection {
         return new ClientConnection(socket, bw, br);
     }
 
-    public void startWriter(Executor executor) {
-        writer = new SocketWriter(bw);
-        executor.execute(writer);
+    public void startWriter(ExecutorService executor, Runnable onClientError) {
+        writer = new SocketWriter(bw, onClientError);
+        writerTask = executor.submit(writer);
     }
 
     public void writeToClient(String message){
@@ -35,10 +41,17 @@ public class ClientConnection {
     }
 
     public String getMessageFromClient() throws IOException {
-        if(reader == null) {
-            reader = new SocketReader(br);
-        }
+        return br.readLine();
+    }
 
-        return reader.readFromClient();
+    public void close() {
+        try {
+            socket.close();
+        } catch (IOException e) {
+            log.warn("Error while closing a socket", e);
+        }
+        if (writerTask != null) {
+            writerTask.cancel(true);
+        }
     }
 }
