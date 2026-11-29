@@ -75,4 +75,11 @@ public class AuthService {
         registry.unregister(user.id(), sender);
         sender.logout();
     }
+
+    public void clientDisconnected(ClientHandler handler) {
+        User user = handler.getUser();
+        if (user != null) {
+            registry.unregister(user.id(), handler);
+        }
+    }
 }

@@ -50,4 +50,8 @@ public class MessageController {
             case DeleteRoomRequest request -> roomService.handleDeleteRoom(request, sender);
         }
     }
+
+    public void clientDisconnected(ClientHandler clientHandler) {
+        authService.clientDisconnected(clientHandler);
+    }
 }
