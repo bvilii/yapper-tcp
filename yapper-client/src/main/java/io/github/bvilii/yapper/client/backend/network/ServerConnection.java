@@ -15,7 +15,6 @@ public class ServerConnection {
     private BufferedReader br;
     private BufferedWriter bw;
     private SocketWriter writer;
-    private SocketReader reader;
 
 
     public ServerConnection(Executor executor) {
@@ -39,10 +38,7 @@ public class ServerConnection {
     }
 
     public String readFromServer() throws IOException {
-        if(reader == null){
-            reader = new SocketReader(br);
-        }
-        return reader.readLine();
+        return br.readLine();
     }
 
     static SSLSocketFactory createSocketFactory() throws IOException, GeneralSecurityException {

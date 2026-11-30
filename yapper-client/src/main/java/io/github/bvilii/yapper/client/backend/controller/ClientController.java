@@ -29,5 +29,6 @@ public class ClientController {
         while ((line = connection.readFromServer()) != null) {
             router.handleMessage(line);
         }
+        System.exit(1);
     }
 }
