@@ -11,11 +11,11 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
         @JsonSubTypes.Type(value = CreateRoomRequest.class, name = "CREATE_ROOM"),
         @JsonSubTypes.Type(value = RoomListRequest.class, name = "ROOM_LIST_REQUEST"),
         @JsonSubTypes.Type(value = RoomHistoryRequest.class, name = "ROOM_HISTORY_REQUEST"),
-        @JsonSubTypes.Type(value = Logout.class, name = "LOGOUT"),
+        @JsonSubTypes.Type(value = LogoutRequest.class, name = "LOGOUT_REQUEST"),
         @JsonSubTypes.Type(value = OpenDmRequest.class, name = "OPEN_DM"),
         @JsonSubTypes.Type(value = DeleteRoomRequest.class, name = "DELETE_ROOM_REQUEST")
 
 })
 public sealed interface ClientMessage
-        permits CreateRoomRequest, DeleteRoomRequest, LoginRequest, Logout, OpenDmRequest, RegisterRequest, RoomHistoryRequest, RoomListRequest, SendChat {
+        permits CreateRoomRequest, DeleteRoomRequest, LoginRequest, LogoutRequest, OpenDmRequest, RegisterRequest, RoomHistoryRequest, RoomListRequest, SendChat {
 }

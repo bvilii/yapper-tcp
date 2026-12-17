@@ -41,6 +41,7 @@ public class MessageController {
             case RoomHistory m -> chatService.handleRoomHistory(m);
             case ChatMessage m -> chatService.handleChatArrived(m);
             case RoomDeleted m -> roomService.handleRoomDeleted(m);
+            case Logout m -> authService.handleLogout(m);
 
             // not implemented yet
             case ErrorMessage m -> {}
