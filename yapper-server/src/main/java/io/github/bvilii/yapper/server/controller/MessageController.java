@@ -45,7 +45,7 @@ public class MessageController {
             case CreateRoomRequest request -> roomService.handleRoomCreation(request, sender);
             case RoomListRequest request -> roomService.handleRoomListRequest(sender);
             case RoomHistoryRequest request -> chatService.handleRoomHistoryRequest(request, sender);
-            case Logout request -> authService.handleLogout(sender);
+            case LogoutRequest request -> authService.handleLogout(sender);
             case OpenDmRequest request -> roomService.handleOpenDm(request, sender);
             case DeleteRoomRequest request -> roomService.handleDeleteRoom(request, sender);
         }

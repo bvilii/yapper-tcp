@@ -3,12 +3,9 @@ package io.github.bvilii.yapper.client.backend.service.auth;
 import io.github.bvilii.yapper.client.backend.network.ServerConnection;
 import io.github.bvilii.yapper.common.message.MessageCodec;
 import io.github.bvilii.yapper.common.message.client.LoginRequest;
-import io.github.bvilii.yapper.common.message.client.Logout;
+import io.github.bvilii.yapper.common.message.client.LogoutRequest;
 import io.github.bvilii.yapper.common.message.client.RegisterRequest;
-import io.github.bvilii.yapper.common.message.server.LoginFailed;
-import io.github.bvilii.yapper.common.message.server.LoginOk;
-import io.github.bvilii.yapper.common.message.server.RegisterFailed;
-import io.github.bvilii.yapper.common.message.server.RegisterOk;
+import io.github.bvilii.yapper.common.message.server.*;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -65,7 +62,10 @@ public class AuthService implements AuthSubject {
     }
 
     public void logout() {
-        connection.writeToServer(codec.encode(new Logout()));
+        connection.writeToServer(codec.encode(new LogoutRequest()));
+    }
+
+    public void handleLogout(Logout m) {
         session.clear();
         for (AuthObserver observer : observers) {
             observer.onLoggedOut();

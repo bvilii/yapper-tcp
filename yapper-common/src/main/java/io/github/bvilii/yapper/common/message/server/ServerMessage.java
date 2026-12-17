@@ -17,8 +17,9 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
         @JsonSubTypes.Type(value = RoomHistory.class, name = "ROOM_HISTORY"),
         @JsonSubTypes.Type(value = DmOpened.class, name = "DM_OPENED"),
         @JsonSubTypes.Type(value = OpenDmFailed.class, name = "OPEN_DM_FAILED"),
-        @JsonSubTypes.Type(value = RoomDeleted.class, name = "ROOM_DELETED")
+        @JsonSubTypes.Type(value = RoomDeleted.class, name = "ROOM_DELETED"),
+        @JsonSubTypes.Type(value = Logout.class, name = "LOGOUT")
 })
 public sealed interface ServerMessage
-        permits ChatMessage, CreateRoomFailed, DmOpened, ErrorMessage, LoginFailed, LoginOk, OpenDmFailed, RegisterFailed, RegisterOk, RoomCreated, RoomDeleted, RoomHistory, RoomList {
+        permits ChatMessage, CreateRoomFailed, DmOpened, ErrorMessage, LoginFailed, LoginOk, Logout, OpenDmFailed, RegisterFailed, RegisterOk, RoomCreated, RoomDeleted, RoomHistory, RoomList {
 }

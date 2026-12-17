@@ -62,7 +62,7 @@ public class AuthService {
     private void registerClientToOnline(ClientHandler handler, User user) {
         registry.register(user.id(), handler)
                 .ifPresent(previous -> {
-                    previous.send(codec.encode(new ErrorMessage("Logged in from another device")));
+                    previous.send(codec.encode(new Logout()));
                     previous.logout();
                 });
     }
@@ -72,6 +72,8 @@ public class AuthService {
         if (user == null) {
             return;
         }
+
+        sender.send(codec.encode(new Logout()));
         registry.unregister(user.id(), sender);
         sender.logout();
     }
